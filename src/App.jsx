@@ -1,25 +1,24 @@
-function UserCard({ name, age, children }) {
-  return (
-    <div>
-      <h2>{name}</h2>
-      <p>Age: {age}</p>
-      {children}
-    </div>
-  );
-}
+import { useState } from "react";
 
 function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   return (
     <div>
-      <h1>Props & Children Example</h1>
+      <h1>Conditional Rendering Example</h1>
+
       <p>
-        This one example covers:props,passing props,receiving
-        props,children,function components,return,JSX,export default
+        This covers, if/else concept through conditional rendering ,ternary
+        operator ? :, logical AND && , useState,onClick,function,return
       </p>
 
-      <UserCard name="Ali" age={20}>
-        <p>This content was passed using children.</p>
-      </UserCard>
+      {isLoggedIn ? <h2>Welcome back!</h2> : <h2>Please log in.</h2>}
+
+      {isLoggedIn && <p>You can access your dashboard.</p>}
+
+      <button onClick={() => setIsLoggedIn(!isLoggedIn)}>
+        {isLoggedIn ? "Logout" : "Login"}
+      </button>
     </div>
   );
 }
